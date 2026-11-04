@@ -19,6 +19,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Cloudflare Web Analytics의 mwuos.github.io 사이트 토큰. 페이지에 그대로 노출되는 공개 값이다. */
+const CLOUDFLARE_ANALYTICS_TOKEN = "c14ef49082024c26a1afb059ba231781";
+
 /**
  * tagline이 아직 미확정이면 소속 정보로 대체한다.
  * 화면에는 TODO를 그대로 보여주되(§4-2), 검색 결과에 노출되는 설명에는 넣지 않는다.
@@ -66,6 +69,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        {/* 방문 통계(Cloudflare Web Analytics, 쿠키 없음). 로컬 개발 서버 방문은 세지 않는다 */}
+        {process.env.NODE_ENV === "production" ? (
+          <script
+            type="module"
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={`{"token": "${CLOUDFLARE_ANALYTICS_TOKEN}"}`}
+          />
+        ) : null}
       </body>
     </html>
   );
