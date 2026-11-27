@@ -1,5 +1,49 @@
 [
   {
+    "id": "park2026-reconfigurable-power-divider",
+    "type": "journal",
+    "title": "Design of a Three-Way Reconfigurable Power Divider With Three Switches",
+    "authors": [
+      "Seung-Jun Park",
+      "Jeong-Hun Park",
+      "Seung-Jun Kim",
+      "Moon-Que Lee"
+    ],
+    "venue": "IEICE Electronics Express",
+    "year": 2026,
+    "volume": "23",
+    "pages": "20260424",
+    "doi": "10.1587/elex.23.20260424",
+    "url": "",
+    "pdf": "",
+    "code": "",
+    "award": null,
+    "sci": true,
+    "highlight": false
+  },
+  {
+    "id": "park2026-emf-exposure-cavity-filter",
+    "type": "journal",
+    "title": "EMF Exposure Application Using Both Cavity Filter and Mode-Matching Component at the 2.45 GHz ISM Band",
+    "authors": [
+      "Jeong-Hun Park",
+      "Hae-Been Han",
+      "Seon-Hwa Yun",
+      "Moon-Que Lee"
+    ],
+    "venue": "IEEE Journal of Microwaves",
+    "year": 2026,
+    "volume": "6",
+    "pages": "909-921",
+    "doi": "10.1109/jmw.2026.3691712",
+    "url": "https://ieeexplore.ieee.org/document/11540174",
+    "pdf": "",
+    "code": "",
+    "award": null,
+    "sci": false,
+    "highlight": false
+  },
+  {
     "id": "park2026-star-junction",
     "type": "journal",
     "title": "Ceramic Monoblock Dual-Band Cavity Filter Using Non-Resonant Star-Junction",
@@ -262,7 +306,7 @@
     "pdf": "",
     "code": "",
     "award": null,
-    "sci": false,
+    "sci": true,
     "highlight": false
   },
   {
