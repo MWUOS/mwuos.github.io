@@ -83,6 +83,7 @@ public/
   ci.yml                # PR마다 lint + build
   deploy.yml            # main push 시 Pages 배포
 next.config.ts          # output: "export" — 정적 export 강제 (§5)
+.pages.yml              # 관리자 페이지(Pages CMS) 폼 정의 — 스키마와 함께 고친다 (§6)
 ```
 
 라우트를 추가하면 `lib/nav.ts`에도 넣어야 헤더·푸터에 나타난다.
@@ -111,6 +112,10 @@ GitHub Pages는 정적 파일만 서빙한다. 서버 런타임이 필요한 기
 
 필드 정의의 정본은 `lib/content.ts`의 zod 스키마다. 형식이 궁금하면 그 파일을 본다.
 형식이 어긋나면 빌드가 실패하면서 어느 파일 어느 항목이 틀렸는지 알려준다.
+
+**관리자 페이지(Pages CMS)의 폼 정의는 `.pages.yml`이다.** 스키마에 필드를 더하거나 이름·형식을 바꾸면 `.pages.yml`도 같이 고친다.
+Pages CMS는 `.pages.yml`에 적지 않은 키를 저장할 때 지운다. 또 비운 칸을 `null` 대신 `""`나 빈 객체로 저장할 수 있어서,
+선택 항목은 `nullable()` 대신 `lib/content.ts`의 `optional()`로 정의한다(빈 값을 `null`로 읽는다).
 
 여기에는 **코드를 읽어도 알 수 없는 것만** 적는다.
 

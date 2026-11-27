@@ -30,6 +30,20 @@ const urlField = z.union([z.url(), todo, z.literal("")]).default("");
 const pathOrUrl = z
   .union([z.string().startsWith("/"), z.url(), z.literal("")])
   .default("");
+/**
+ * 관리자 페이지(Pages CMS, .pages.yml)는 비워 둔 칸을 null 대신 ""나 { en: "", ko: "" }로 저장할 수 있다.
+ * 선택 항목은 이런 빈 값을 "없음"(null)으로 읽어, 칸을 비웠다고 빌드가 깨지지 않게 한다.
+ */
+function isBlank(value: unknown): boolean {
+  if (value === null || value === undefined || value === "") return true;
+  if (Array.isArray(value)) return value.every(isBlank);
+  if (typeof value === "object") return Object.values(value).every(isBlank);
+  return false;
+}
+function optional<S extends z.ZodType>(schema: S) {
+  return z.preprocess((value) => (isBlank(value) ? null : value), schema.nullable()).default(null);
+}
+
 const yearMonth = z.string().regex(/^\d{4}-\d{2}$/, "YYYY-MM 형식이어야 한다");
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD 형식이어야 한다");
 
@@ -66,7 +80,7 @@ const memberSchema = z.object({
   nameKo: z.string().default(""),
   role: z.enum(MEMBER_ROLES),
   title: z.string().default(""),
-  photo: z.string().startsWith("/").nullable().default(null),
+  photo: optional(z.string().startsWith("/")),
   email: emailField,
   interests: z.array(z.string()).default([]),
   links: z
@@ -78,8 +92,8 @@ const memberSchema = z.object({
     })
     .partial()
     .default({}),
-  joined: yearMonth.nullable().default(null),
-  left: yearMonth.nullable().default(null),
+  joined: optional(yearMonth),
+  left: optional(yearMonth),
 });
 
 export type Member = z.infer<typeof memberSchema>;
@@ -117,7 +131,7 @@ const publicationSchema = z.object({
   url: urlField,
   pdf: pathOrUrl,
   code: urlField,
-  award: z.string().nullable().default(null),
+  award: optional(z.string()),
   /** 게재 당시 SCI(E) 등재 저널이면 true. 저널 배지 옆에 SCI(E) 배지가 붙는다. */
   sci: z.boolean().default(false),
   highlight: z.boolean().default(false),
@@ -150,7 +164,7 @@ const researchImageSchema = z.object({
   height: z.number().int().positive(),
   alt: z.string().min(1),
   /** 연구 페이지에서 사진 아래 붙는 짧은 설명(무슨 사진인지). 없으면 사진만 나온다. */
-  caption: localizedText.nullable().default(null),
+  caption: optional(localizedText),
 });
 
 /** 진행 중인 과제 하나. 끝나면 research.json에서 빼고 past-projects.json으로 옮긴다. */
@@ -158,7 +172,7 @@ const researchProjectSchema = z.object({
   id: z.string().min(1),
   title: localizedText,
   points: localizedList.default({ en: [], ko: [] }),
-  image: researchImageSchema.nullable().default(null),
+  image: optional(researchImageSchema),
 });
 
 export type ResearchProject = z.infer<typeof researchProjectSchema>;
@@ -249,14 +263,13 @@ const professorSchema = z.object({
   title: localizedText,
   affiliation: localizedText,
   email: emailField,
-  photo: z
-    .object({
+  photo: optional(
+    z.object({
       src: z.string().startsWith("/"),
       width: z.number().int().positive(),
       height: z.number().int().positive(),
-    })
-    .nullable()
-    .default(null),
+    }),
+  ),
   interests: localizedList.default({ en: [], ko: [] }),
   experience: z.array(localizedEntry.extend({ period: z.string().min(1) })).default([]),
   education: z.array(localizedEntry.extend({ period: z.string().min(1) })).default([]),
@@ -274,9 +287,9 @@ export type Professor = z.infer<typeof professorSchema>;
 const announcementSchema = z.object({
   id: z.string().min(1),
   enabled: z.boolean().default(false),
-  badge: localizedText.nullable().default(null),
+  badge: optional(localizedText),
   title: localizedText,
-  target: localizedText.nullable().default(null),
+  target: optional(localizedText),
   details: z.array(z.object({ label: localizedText, value: localizedText })).default([]),
   // 카드 아래 버튼들. href는 사이트 안 경로("/research/") 또는 메일 주소("mailto:...")
   actions: z
@@ -316,7 +329,7 @@ const albumEventSchema = z.object({
       z.object({
         src: z.string().startsWith("/images/album/", "사진은 public/images/album/ 아래에 둔다"),
         alt: z.string().min(1),
-        caption: localizedText.nullable().default(null),
+        caption: optional(localizedText),
       }),
     )
     .min(1),
@@ -342,21 +355,20 @@ const siteSchema = z.object({
   department: localizedText,
   university: localizedText,
   /** 헤더 로고 영역 왼쪽에 붙는 학교 로고. 비워 두면 그리지 않는다. */
-  universityLogo: z.string().startsWith("/").nullable().default(null),
+  universityLogo: optional(z.string().startsWith("/")),
   /** 홈 히어로의 소개 문장. 연구 분야가 바뀌면 함께 고친다. */
-  tagline: localizedText.nullable().default(null),
+  tagline: optional(localizedText),
   /**
    * 홈 히어로 배경 사진. 글자는 어두운 덮개 위에 흰색으로 올라간다.
    * credit은 사진 출처(학교 홍보 사진 등)를 밝힐 때만 적는다.
    */
-  heroImage: z
-    .object({
+  heroImage: optional(
+    z.object({
       src: z.string().startsWith("/"),
       alt: z.string().min(1),
-      credit: localizedText.nullable().default(null),
-    })
-    .nullable()
-    .default(null),
+      credit: optional(localizedText),
+    }),
+  ),
   email: emailField,
   phone: z.string().default(""),
   /** 주소 줄. 언어마다 줄 순서·개수가 달라서 목록으로 담는다. */
