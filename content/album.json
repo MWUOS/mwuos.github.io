@@ -12,5 +12,373 @@
         "alt": "Lab members with the professor in front of the 2026 KIEES Summer Conference venue at Alpensia Resort"
       }
     ]
+  },
+  {
+    "id": "2025-teachers-day",
+    "title": {
+      "en": "Teacher's Day 2025",
+      "ko": "2025년 스승의 날"
+    },
+    "date": "2025.05.15",
+    "photos": [
+      {
+        "src": "/images/album/2025-teachers-day/01.jpg",
+        "alt": "Lab members celebrating Teacher's Day with the professor in the lab hallway"
+      },
+      {
+        "src": "/images/album/2025-teachers-day/02.jpg",
+        "alt": "Lab members posing with a cake on Teacher's Day"
+      }
+    ]
+  },
+  {
+    "id": "2014-phd-graduation",
+    "title": {
+      "en": "Ph.D. Graduation of Dong-Hoon Park",
+      "ko": "박동훈 박사 졸업"
+    },
+    "date": "2014.08",
+    "photos": [
+      {
+        "src": "/images/album/2014-phd-graduation/01.jpg",
+        "alt": "Ph.D. graduate in academic regalia with the professor and lab members in the lab"
+      },
+      {
+        "src": "/images/album/2014-phd-graduation/02.jpg",
+        "alt": "Ph.D. graduate with the professor in the lab"
+      },
+      {
+        "src": "/images/album/2014-phd-graduation/03.jpg",
+        "alt": "Ph.D. graduate standing with the professor beside the measurement bench"
+      },
+      {
+        "src": "/images/album/2014-phd-graduation/04.jpg",
+        "alt": "Ph.D. graduate in academic regalia in the lab"
+      },
+      {
+        "src": "/images/album/2014-phd-graduation/05.jpg",
+        "alt": "Ph.D. graduate in academic regalia, full-length portrait in the lab"
+      },
+      {
+        "src": "/images/album/2014-phd-graduation/06.jpg",
+        "alt": "Close-up portrait of the Ph.D. graduate in academic regalia"
+      }
+    ]
+  },
+  {
+    "id": "2014-hiking",
+    "title": {
+      "en": "Lab Hiking",
+      "ko": "연구실 등산"
+    },
+    "date": "2014.05.24",
+    "photos": [
+      {
+        "src": "/images/album/2014-hiking/01.jpg",
+        "alt": "Lab members on a misty mountain trail"
+      },
+      {
+        "src": "/images/album/2014-hiking/02.jpg",
+        "alt": "Lab members smiling together on the mountain"
+      }
+    ]
+  },
+  {
+    "id": "2014-commencement",
+    "title": {
+      "en": "February 2014 Commencement",
+      "ko": "2014년 2월 졸업식"
+    },
+    "date": "2014.02",
+    "photos": [
+      {
+        "src": "/images/album/2014-commencement/01.jpg",
+        "alt": "Graduates in gowns with lab members in front of the Information Technology Building"
+      },
+      {
+        "src": "/images/album/2014-commencement/02.jpg",
+        "alt": "Graduates holding bouquets with lab members in front of the Information Technology Building"
+      },
+      {
+        "src": "/images/album/2014-commencement/03.jpg",
+        "alt": "Graduates with flowers in front of the Information Technology Building"
+      },
+      {
+        "src": "/images/album/2014-commencement/04.jpg",
+        "alt": "Graduates and the professor in front of the Information Technology Building"
+      },
+      {
+        "src": "/images/album/2014-commencement/05.jpg",
+        "alt": "Graduates and the professor holding bouquets after the ceremony"
+      }
+    ]
+  },
+  {
+    "id": "2012-ieee-rfid",
+    "title": {
+      "en": "IEEE RFID 2012 and RFID Journal LIVE! 2012",
+      "ko": "IEEE RFID 2012 및 RFID Journal LIVE! 2012"
+    },
+    "date": "2012.04",
+    "photos": [
+      {
+        "src": "/images/album/2012-ieee-rfid/01.jpg",
+        "alt": "Entrance of RFID Journal LIVE! 2012"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/02.jpg",
+        "alt": "Presentation on stage at IEEE RFID 2012"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/03.jpg",
+        "alt": "Lab member standing beside a poster at the IEEE RFID 2012 poster session"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/04.jpg",
+        "alt": "Another lab member beside a poster at the IEEE RFID 2012 poster session"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/05.jpg",
+        "alt": "RFID demo hardware on a table at the poster session"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/06.jpg",
+        "alt": "Chessboard built on a near-field UHF RFID array antenna, shown at the exhibition"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/07.jpg",
+        "alt": "Game console demo using RFID-tagged figures at the exhibition"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/08.jpg",
+        "alt": "Attendees at the IEEE RFID networking dinner"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/09.jpg",
+        "alt": "Swan fountain in the conference hotel lobby"
+      },
+      {
+        "src": "/images/album/2012-ieee-rfid/10.jpg",
+        "alt": "Exterior of the conference hotel in Orlando"
+      }
+    ]
+  },
+  {
+    "id": "2011-lab-gathering",
+    "title": {
+      "en": "Lab Gathering",
+      "ko": "연구실 모임"
+    },
+    "date": "2011.10",
+    "photos": [
+      {
+        "src": "/images/album/2011-lab-gathering/01.jpg",
+        "alt": "Lab members and the professor in a group photo outdoors"
+      }
+    ]
+  },
+  {
+    "id": "2008-new-year",
+    "title": {
+      "en": "2008 New Year Party",
+      "ko": "2008년 신년회"
+    },
+    "date": "2008",
+    "photos": [
+      {
+        "src": "/images/album/2008-new-year/01.jpg",
+        "alt": "Lab members at a long dinner table for the New Year party"
+      },
+      {
+        "src": "/images/album/2008-new-year/02.jpg",
+        "alt": "Lab members talking over dinner at the New Year party"
+      },
+      {
+        "src": "/images/album/2008-new-year/03.jpg",
+        "alt": "Lab members eating barbecue at the New Year party"
+      },
+      {
+        "src": "/images/album/2008-new-year/04.jpg",
+        "alt": "Lab members around a grill at the New Year party"
+      }
+    ]
+  },
+  {
+    "id": "2006-eumw",
+    "title": {
+      "en": "European Microwave Week 2006, Manchester",
+      "ko": "2006 European Microwave Week (영국 맨체스터)"
+    },
+    "date": "2006.09",
+    "photos": [
+      {
+        "src": "/images/album/2006-eumw/01.jpg",
+        "alt": "Lab members with the professor beside the European Microwave Week sign"
+      },
+      {
+        "src": "/images/album/2006-eumw/02.jpg",
+        "alt": "Lab members in front of Old Trafford stadium in Manchester"
+      },
+      {
+        "src": "/images/album/2006-eumw/03.jpg",
+        "alt": "Lab member on a train holding the conference program"
+      },
+      {
+        "src": "/images/album/2006-eumw/04.jpg",
+        "alt": "Lab member relaxing on a deck chair in a London park"
+      }
+    ]
+  },
+  {
+    "id": "2006-kau-conference",
+    "title": {
+      "en": "KIEES Conference at Korea Aerospace University",
+      "ko": "한국전자파학회 학술대회 (한국항공대학교)"
+    },
+    "date": "2006.05.26",
+    "photos": [
+      {
+        "src": "/images/album/2006-kau-conference/01.jpg",
+        "alt": "Lab members talking outside the conference building"
+      },
+      {
+        "src": "/images/album/2006-kau-conference/02.jpg",
+        "alt": "Two lab members sitting against a wall during a break"
+      },
+      {
+        "src": "/images/album/2006-kau-conference/03.jpg",
+        "alt": "Lab members resting on the grass near the parking lot"
+      },
+      {
+        "src": "/images/album/2006-kau-conference/04.jpg",
+        "alt": "Lab member sitting outside the conference building"
+      },
+      {
+        "src": "/images/album/2006-kau-conference/05.jpg",
+        "alt": "Lab member leaning against a wall during a break"
+      },
+      {
+        "src": "/images/album/2006-kau-conference/06.jpg",
+        "alt": "Lab member standing outside the conference building"
+      }
+    ]
+  },
+  {
+    "id": "2006-achasan",
+    "title": {
+      "en": "Hiking at Achasan",
+      "ko": "아차산 등산"
+    },
+    "date": "2006.02.18",
+    "photos": [
+      {
+        "src": "/images/album/2006-achasan/01.jpg",
+        "alt": "Lab members sitting together on a rock at Achasan"
+      }
+    ]
+  },
+  {
+    "id": "2005-gwangneung",
+    "title": {
+      "en": "Outing to Gwangneung Arboretum",
+      "ko": "광릉수목원 나들이"
+    },
+    "date": "2005.04.08",
+    "photos": [
+      {
+        "src": "/images/album/2005-gwangneung/01.jpg",
+        "alt": "Lab members in front of a wooden building at Gwangneung Arboretum"
+      },
+      {
+        "src": "/images/album/2005-gwangneung/02.jpg",
+        "alt": "Lab members on a wooden bridge over the lake at Gwangneung Arboretum"
+      }
+    ]
+  },
+  {
+    "id": "2005-kiees-spring",
+    "title": {
+      "en": "2005 KIEES Spring Conference, Chung-Ang University",
+      "ko": "2005 한국전자파학회 춘계학술대회 (중앙대학교)"
+    },
+    "date": "2005",
+    "photos": [
+      {
+        "src": "/images/album/2005-kiees-spring/01.jpg",
+        "alt": "Lab members sitting together at the conference venue"
+      },
+      {
+        "src": "/images/album/2005-kiees-spring/02.jpg",
+        "alt": "Lab members posing at the conference venue"
+      }
+    ]
+  },
+  {
+    "id": "2005-namhansanseong",
+    "title": {
+      "en": "Hiking at Namhansanseong",
+      "ko": "남한산성 등산"
+    },
+    "date": "2005.02.26",
+    "photos": [
+      {
+        "src": "/images/album/2005-namhansanseong/01.jpg",
+        "alt": "Lab members in front of a stone gate of Namhansanseong Fortress"
+      },
+      {
+        "src": "/images/album/2005-namhansanseong/02.jpg",
+        "alt": "Lab members on a snowy trail along the fortress"
+      },
+      {
+        "src": "/images/album/2005-namhansanseong/03.jpg",
+        "alt": "Lab members standing on the snowy fortress grounds"
+      },
+      {
+        "src": "/images/album/2005-namhansanseong/04.jpg",
+        "alt": "Lab members in front of Sueojangdae pavilion"
+      },
+      {
+        "src": "/images/album/2005-namhansanseong/05.jpg",
+        "alt": "Lab member standing in front of Sueojangdae pavilion"
+      },
+      {
+        "src": "/images/album/2005-namhansanseong/06.jpg",
+        "alt": "Lab members in front of a stone gate of the fortress, second shot"
+      }
+    ]
+  },
+  {
+    "id": "2005-first-graduates",
+    "title": {
+      "en": "Graduation of the First Cohort",
+      "ko": "1기 졸업"
+    },
+    "date": "2005",
+    "photos": [
+      {
+        "src": "/images/album/2005-first-graduates/01.jpg",
+        "alt": "Three graduates in gowns and caps"
+      },
+      {
+        "src": "/images/album/2005-first-graduates/02.jpg",
+        "alt": "Three graduates in gowns on a snowy campus"
+      },
+      {
+        "src": "/images/album/2005-first-graduates/03.jpg",
+        "alt": "Graduate in gown on a snowy campus"
+      },
+      {
+        "src": "/images/album/2005-first-graduates/04.jpg",
+        "alt": "Graduate in gown and cap on a snowy campus"
+      },
+      {
+        "src": "/images/album/2005-first-graduates/05.jpg",
+        "alt": "Graduate in gown on a snowy campus path"
+      },
+      {
+        "src": "/images/album/2005-first-graduates/06.jpg",
+        "alt": "Graduate in gown and cap among snowy trees"
+      }
+    ]
   }
 ]

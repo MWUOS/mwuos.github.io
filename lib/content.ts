@@ -32,6 +32,8 @@ const pathOrUrl = z
   .default("");
 const yearMonth = z.string().regex(/^\d{4}-\d{2}$/, "YYYY-MM 형식이어야 한다");
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD 형식이어야 한다");
+/** 화면에 보이는 한/영 한 쌍 (CLAUDE.md §1). 구성원 스키마도 쓰므로 맨 위에 둔다. */
+const localizedText = z.object({ en: z.string().min(1), ko: z.string().min(1) });
 
 /* ---------- 구성원 ---------- */
 
@@ -58,6 +60,22 @@ export const MEMBER_ROLE_LABEL: Record<MemberRole, { en: string; ko: string }> =
   alumni: { en: "Alumni", ko: "졸업생" },
 };
 
+/**
+ * 졸업생이 이 연구실에서 마친 최종 과정. 졸업생 페이지는 이 순서로 묶어 보인다.
+ * - phd-coursework: 박사 수료(학위 없이 과정만 마침). 박사 졸업과 섞이면 학위를 받은 것처럼 보이므로 따로 둔다.
+ * - 학부 연구생 출신과 학위 없이 석사과정을 떠난 사람은 졸업생 목록에 싣지 않기로 해서 두지 않는다.
+ */
+export const DEGREES = ["phd", "phd-coursework", "ms"] as const;
+
+export type Degree = (typeof DEGREES)[number];
+
+/** 졸업생 페이지의 묶음 제목. */
+export const DEGREE_LABEL: Record<Degree, { en: string; ko: string }> = {
+  phd: { en: "Ph.D. Graduates", ko: "박사 졸업" },
+  "phd-coursework": { en: "Ph.D. Coursework Completed", ko: "박사 수료" },
+  ms: { en: "M.S. Graduates", ko: "석사 졸업" },
+};
+
 const memberSchema = z.object({
   id: z.string().min(1),
   /** 영문 이름. 사이트 기본 표기이자 논문 저자 강조에 쓰인다. */
@@ -65,7 +83,10 @@ const memberSchema = z.object({
   /** 한국어 화면에서 쓰는 이름. 비어 있으면 영문 이름을 쓴다. */
   nameKo: z.string().default(""),
   role: z.enum(MEMBER_ROLES),
-  title: z.string().default(""),
+  /** 졸업생의 최종 학위. 재학생은 비워 둔다. 졸업 시점은 left에 적는다. */
+  degree: z.enum(DEGREES).nullable().default(null),
+  /** 졸업생의 현재 소속·직함(진로). 본인이 공개해도 된다고 한 것만 적는다. */
+  title: localizedText.nullable().default(null),
   photo: z.string().startsWith("/").nullable().default(null),
   email: emailField,
   interests: z.array(z.string()).default([]),
@@ -134,7 +155,6 @@ export type Publication = z.infer<typeof publicationSchema>;
 export const LANGS = ["en", "ko"] as const;
 export type Lang = (typeof LANGS)[number];
 
-const localizedText = z.object({ en: z.string().min(1), ko: z.string().min(1) });
 const localizedList = z.object({
   en: z.array(z.string().min(1)).default([]),
   ko: z.array(z.string().min(1)).default([]),
@@ -299,9 +319,10 @@ export type Announcement = z.infer<typeof announcementSchema>;
 /* ---------- 앨범 ---------- */
 
 /** 날짜는 Past Projects와 같은 점 표기. 일까지 모르면 월까지만 적는다. */
+/** 오래된 행사는 연도만 알려진 경우가 있어 YYYY도 받는다. 모르는 월·일을 지어내지 않기 위해서다. */
 const albumDate = z
   .string()
-  .regex(/^\d{4}\.\d{2}(\.\d{2})?$/, "YYYY.MM 또는 YYYY.MM.DD 형식이어야 한다");
+  .regex(/^\d{4}(\.\d{2}(\.\d{2})?)?$/, "YYYY, YYYY.MM 또는 YYYY.MM.DD 형식이어야 한다");
 
 /**
  * 학회·행사 하나에 사진 여러 장. 사진은 public/images/album/ 아래에 둔다.
