@@ -55,7 +55,7 @@ npm run typecheck  # tsc --noEmit
 ## 3. 디렉터리 구조
 
 ```
-README.md               # 구성원용 안내 — 콘텐츠 수정법·실행법
+README.md               # 구성원용 안내(영문) — 콘텐츠 수정법·실행법
 CLAUDE.md               # 이 문서 — 개발 규칙
 AGENTS.md               # Next.js가 자동 생성·갱신. 직접 고치거나 지우지 않는다
 app/                    # 라우트 (페이지당 1폴더)

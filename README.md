@@ -1,63 +1,82 @@
-# Intelligent μWave Energy Center
+# Intelligent μWave Energy Center (IMEC)
 
-서울시립대학교 전자전기컴퓨터공학부 **지능형 전파-에너지 연구센터(IMEC)** 홈페이지.
+Official website of the **Intelligent μWave Energy Center** (지능형 전파 에너지 연구 센터),
+School of Electrical and Computer Engineering, University of Seoul.
 
-**https://mwuos.github.io/**
+- **Website:** https://mwuos.github.io/
+- **Admin page (lab members):** https://app.pagescms.org/github/MWUOS/mwuos.github.io/main
 
-> 학교 도메인(`iuec.uos.ac.kr`)은 신청 예정입니다.
-
----
-
-# 콘텐츠 수정하기
-
-**코드를 몰라도 됩니다.** 논문·구성원·소식은 `content/` 폴더의 JSON 파일에만 들어 있습니다.
-이 파일들만 고치면 사이트가 따라옵니다. 화면을 만드는 코드는 건드릴 필요가 없습니다.
-
-| 고치고 싶은 것 | 파일 |
-|---|---|
-| 논문 목록 | `content/publications.json` |
-| 구성원·졸업생 | `content/members.json` |
-| 소식·공지 | `content/news.json` |
-| 연구 분야 | `content/research.json` |
-| 특허 | `content/patents.json` — 제목·영문 제목·번호는 KIPRIS 기록 그대로. `status`가 `registered`(등록)인 특허만 논문/특허 페이지의 Patents 탭에 나오고, `filed`(출원 중)는 기록으로만 둔다 |
-| 연구실 이름·주소·연락처 | `content/site.json` |
-
-## 가장 쉬운 방법 — 관리자 페이지(입력 폼)
-
-JSON을 몰라도 됩니다. [Pages CMS](https://app.pagescms.org)가 위 파일들을 입력 폼으로 보여 줍니다.
-
-1. https://app.pagescms.org 에 **GitHub 계정으로 로그인**한다
-   (GitHub 계정이 없으면 관리자에게 이메일 초대를 요청한다)
-2. `MWUOS/mwuos.github.io` 저장소를 고른다
-3. 왼쪽 메뉴(학생·졸업생, 논문, 특허, 교수, 연구 분야, 앨범, 홈 공지 …)에서 고칠 항목을 연다
-4. 칸을 채우고 **Save**를 누른다
-
-저장하면 GitHub에 커밋되고 1~2분 뒤 사이트에 반영됩니다.
-형식이 틀린 값(예: 날짜 형식)을 저장하면 배포가 멈추고 사이트는 직전 버전 그대로 남습니다.
-GitHub의 **Actions** 탭에서 빨간 X를 눌러 어디가 틀렸는지 확인하고 다시 고치면 됩니다.
-
-- **사진은 줄여서 올린다.** 원본을 그대로 올리면 사이트가 느려집니다. 구성원 사진은 가로 400px 안팎(세로 3:4), 앨범 사진은 가로 1600px 이하.
-- **연구 그림·교수 사진**은 가로·세로 픽셀 칸도 실제 파일 크기로 채워야 합니다 (파일 속성 → 자세히).
-- 폼 설정은 저장소 루트의 `.pages.yml`에 있습니다. 칸을 늘리거나 바꾸는 일은 개발 담당에게 맡깁니다.
-
-## 브라우저에서 JSON 직접 고치기
-
-git을 설치하지 않아도 됩니다.
-
-1. GitHub에서 고칠 파일을 연다 (예: `content/publications.json`)
-2. 오른쪽 위 **연필 아이콘**(Edit this file)을 누른다
-3. 내용을 고친다
-4. 아래 **Commit changes** 를 누른다
-
-커밋하면 자동 검사가 돌아갑니다. **형식이 틀리면 빨간 X가 뜨고 어디가 틀렸는지 알려줍니다.**
-초록색 체크가 뜨면 정상입니다.
+> We plan to move to a university domain (`iuec.uos.ac.kr`).
 
 ---
 
-## 논문 추가하기
+# Editing the content
 
-`content/publications.json` 의 **맨 위**에 항목을 하나 넣습니다. 순서는 상관없지만
-(사이트가 연도순으로 정렬합니다) 최근 것을 위에 두면 찾기 쉽습니다.
+**You do not need to know how to code.** All text and data live in the JSON files under `content/`.
+Edit those and the site follows; there is no need to touch the code that draws the pages.
+
+| What to edit | Admin page menu | File |
+|---|---|---|
+| Students and alumni | 학생·졸업생 | `content/members.json` |
+| Publications | 논문 | `content/publications.json` |
+| Patents | 특허 | `content/patents.json` |
+| Professor | 교수 | `content/professor.json` |
+| Research areas and ongoing projects | 연구 분야 | `content/research.json` |
+| Past projects | 과거 프로젝트 | `content/past-projects.json` |
+| Album | 앨범 | `content/album.json` |
+| Home page announcements (recruiting, etc.) | 홈 공지 (모집 등) | `content/announcement.json` |
+| Lab name, address and contact details | 사이트 정보·연락처 | `content/site.json` |
+| News | Not available (the News page is hidden for now) | `content/news.json` |
+
+For patents, copy the Korean title, English title and numbers exactly as recorded in KIPRIS.
+Only patents whose `status` is `registered` appear on the site; `filed` ones are kept as a record.
+
+## The easy way: the admin page
+
+[Pages CMS](https://app.pagescms.org/github/MWUOS/mwuos.github.io/main) shows the files above as simple forms.
+
+1. Open the [admin page](https://app.pagescms.org/github/MWUOS/mwuos.github.io/main) and **sign in with GitHub**.
+   If you do not have a GitHub account, ask the site administrator for an email invitation.
+2. Check that the top left shows `mwuos.github.io` and `main`.
+3. Pick what you want to edit from the menu on the left.
+4. Fill in the form and press **Save**.
+
+Saving commits the change to GitHub, and the site usually updates within 1–2 minutes.
+
+**Before you save:**
+
+- **Changes go public right away, with no review step.** Do not enter private information or unconfirmed facts.
+- **Fill in both English and Korean** wherever a field has both. If only one is filled in, the update fails.
+- **Resize photos first.** Large originals slow the site down. Keep member photos around 400px wide (3:4 portrait)
+  and album photos at most 1600px wide.
+- **Research figures and the professor's photo** also need their actual width and height in pixels
+  (on Windows: file Properties → Details).
+- **Do not change Configuration in the Admin menu.** It is the form definition (`.pages.yml`).
+  Ask the site developer to add or change fields.
+
+If a value has the wrong format, the update stops and the site stays on its last working version.
+Open the **Actions** tab on GitHub, click the red X to see what went wrong, then fix it and save again.
+
+## Editing the JSON directly in the browser
+
+Use this if the admin page is unavailable. You do not need to install git.
+
+1. Open the file on GitHub (for example, `content/publications.json`).
+2. Click the **pencil icon** (Edit this file) at the top right.
+3. Make your changes.
+4. Click **Commit changes**.
+
+An automatic check runs after each commit. **A red X means the format is wrong, and the log tells you where.**
+A green check means everything is fine.
+
+The sections below describe the JSON format of each file.
+
+---
+
+## Adding a publication
+
+Add an entry at the **top** of `content/publications.json`. The order does not matter, because the site
+sorts by year, but keeping recent papers first makes them easier to find.
 
 ```json
 {
@@ -79,24 +98,24 @@ git을 설치하지 않아도 됩니다.
 }
 ```
 
-| 항목 | 설명 |
+| Field | Description |
 |---|---|
-| `id` | 겹치지 않는 아무 문자열. `성2026-키워드` 형태를 권장 |
-| `type` | `journal` `conference` `preprint` `patent` `thesis` 중 하나 |
-| `authors` | **게재된 순서·표기 그대로.** 모든 저자가 같은 굵기로 표시됩니다 |
-| `year` | 따옴표 없는 숫자. `2026` (O) / `"2026"` (X) |
-| `volume` | **숫자만.** `"74"` (O) / `"vol. 74"` (X) — `vol.`은 화면에서 자동으로 붙습니다 |
+| `id` | Any unique string. We recommend `surname2026-keyword` |
+| `type` | One of `journal` `conference` `preprint` `patent` `thesis` |
+| `authors` | **Exactly as published, in the same order and spelling.** All authors are shown in the same weight |
+| `year` | A number without quotes: `2026`, not `"2026"` |
+| `volume` | **The number only:** `"74"`, not `"vol. 74"`. The site adds `vol.` automatically |
 | `pages` | `"1234-1240"` |
-| `doi` | **식별자만.** `"10.1109/..."` (O) / `"https://doi.org/10.1109/..."` (X) — 링크는 자동 생성됩니다 |
-| `award` | 수상 없으면 `null`, 있으면 `"Best Paper Award"` 처럼 |
-| `sci` | 게재 당시 SCI(E) 등재 저널이면 `true`. 논문 목록에 SCI(E) 배지가 붙습니다. 아니면 `false` |
-| `highlight` | `true` 면 홈 화면에 노출됩니다. 대표 논문 2~3편만 |
+| `doi` | **The identifier only:** `"10.1109/..."`, not `"https://doi.org/10.1109/..."`. The link is created automatically |
+| `award` | `null` if there is none, otherwise something like `"Best Paper Award"` |
+| `sci` | `true` if the journal was indexed in SCI(E) at the time of publication. This adds an SCI(E) badge |
+| `highlight` | `true` shows the paper on the home page. Use it for 2–3 representative papers only |
 
-모르는 항목은 `""` 로 비워두면 화면에서 알아서 빠집니다. **없는 정보를 지어내지 마세요.**
+Leave unknown fields as `""` and the site skips them. **Never make up missing information.**
 
 ---
 
-## 구성원 추가하기
+## Adding a member
 
 `content/members.json`
 
@@ -104,6 +123,7 @@ git을 설치하지 않아도 됩니다.
 {
   "id": "gildong-hong",
   "name": "Gildong Hong",
+  "nameKo": "홍길동",
   "role": "phd",
   "photo": "/images/members/gildong-hong.jpg",
   "email": "hong@uos.ac.kr",
@@ -114,16 +134,17 @@ git을 설치하지 않아도 됩니다.
 }
 ```
 
-| 항목 | 설명 |
+| Field | Description |
 |---|---|
-| `role` | `pi` `postdoc` `phd` `ms` `undergrad` `staff` `alumni` 중 하나. 이 순서대로 화면에 묶입니다 |
-| `photo` | 사진이 없으면 `null` (빈 자리에 사람 모양 그림이 나갑니다). 있으면 아래 "사진 넣기" 참고. 세로 3:4로 잘려 보이니 증명사진처럼 얼굴이 위쪽 가운데 오는 사진이 좋습니다 |
-| `joined` | `"2024-03"` 형태(YYYY-MM). 모르면 `null` |
-| `links` | 없는 것은 `""` 로 두면 화면에서 빠집니다 |
+| `name`, `nameKo` | The name in English and in Korean |
+| `role` | One of `pi` `postdoc` `phd` `ms` `undergrad` `staff` `alumni`. Members are grouped on the page in this order |
+| `photo` | `null` if there is no photo (a placeholder is shown). Otherwise see "Adding photos" below. Photos are cropped to 3:4 portrait, so an ID-style photo with the face near the top center works best |
+| `joined` | `"2024-03"` (YYYY-MM), or `null` if unknown |
+| `links` | Leave a link as `""` to hide it |
 
-### 졸업 처리
+### When a member graduates
 
-**항목을 지우지 마세요.** 아래 항목만 고칩니다.
+**Do not delete the entry.** Change only these fields.
 
 ```json
 "role": "alumni",
@@ -132,14 +153,17 @@ git을 설치하지 않아도 됩니다.
 "title": { "en": "Engineer, OO Electronics", "ko": "OO전자 연구원" }
 ```
 
-- `degree` 는 `phd`(박사 졸업) `phd-coursework`(박사 수료) `ms`(석사 졸업) 중 하나입니다.
-- 진로 정보는 `title` 에 **영어와 한국어를 모두** 적습니다. 본인이 공개해도 된다고 한 것만 적고, 모르면 `title` 을 뺍니다.
+- `degree` is one of `phd` (Ph.D. graduate), `phd-coursework` (Ph.D. coursework completed) or `ms` (M.S. graduate).
+- `title` is the person's current position, in **both English and Korean**. Include it only if they have agreed
+  to make it public. If you do not know it, leave `title` out.
 
-상단 메뉴의 Alumni(졸업생) 페이지에 따로 모입니다.
+Graduates are listed on the Alumni page.
 
 ---
 
-## 소식 올리기
+## Adding news
+
+> The News page is hidden until there is news to publish, so entries added here do not appear on the site yet.
 
 `content/news.json`
 
@@ -153,15 +177,15 @@ git을 설치하지 않아도 됩니다.
 }
 ```
 
-`date` 는 반드시 `YYYY-MM-DD` 형태입니다. 최신순으로 자동 정렬됩니다.
-`link` 에 URL을 넣으면 제목 아래 링크가 생깁니다.
+`date` must be in `YYYY-MM-DD` format. Entries are sorted with the newest first.
+If `link` contains a URL, a link appears below the title.
 
 ---
 
-## 연구 분야
+## Research areas
 
-`content/research.json` — **큰 주제(연구 분야)** 아래에 **진행 중인 과제**가 들어갑니다.
-홈에는 주제만 나오고, 연구 페이지에는 주제마다 그 아래 과제가 나옵니다.
+`content/research.json` holds broad **research areas**, each with its **ongoing projects** underneath.
+The home page shows only the areas; the Research page shows each area with its projects.
 
 ```json
 {
@@ -179,33 +203,35 @@ git을 설치하지 않아도 됩니다.
 }
 ```
 
-- 진행 중인 과제가 없는 주제는 `"projects": []` 로 두면 설명만 나옵니다.
-  대신 주제에 `"images": [ {...}, {...} ]` 로 사진을 넣으면 연구 페이지 설명 아래에 한 줄로 나오고,
-  홈 카드에는 첫 장을 크게, 다음 두 장을 옆에 붙여 보여 줍니다. 주제 사진이 없으면 홈 카드는 첫 과제의 그림을 씁니다.
-- **과제가 끝나면** 여기서 빼고 `content/past-projects.json` 에 기간과 함께 옮깁니다. 과거 프로젝트는 최신순으로 자동 정렬됩니다.
-- 그림이 없으면 `"image": null`. 있으면 `width`·`height` 에 실제 파일 크기를 적습니다.
+- For an area with no ongoing project, use `"projects": []` and only the description is shown.
+  You can add photos to the area itself with `"images": [ {...}, {...} ]`. They appear in a row below the
+  description on the Research page, and the home card shows the first one large with the next two beside it.
+  Without area photos, the home card uses the figure of the first project that has one.
+- **When a project ends,** remove it here and add it to `content/past-projects.json` with its start and end dates.
+  Past projects are sorted with the newest first.
+- Use `"image": null` if there is no figure. Otherwise set `width` and `height` to the actual size of the file.
 
 ---
 
-## 사진 넣기
+## Adding photos
 
-1. **먼저 크기를 줄입니다.** 구성원 사진은 가로 400px 내외, 배너는 1600px 이하.
-   원본 수 MB 파일을 그대로 올리면 사이트가 느려집니다.
-2. `public/images/members/` 또는 `public/images/research/` 에 올립니다.
-3. JSON의 `photo` / `image` 에 `/images/members/파일명.jpg` 형태로 적습니다.
-   (`public` 은 경로에 넣지 않습니다)
+1. **Resize the photo first:** about 400px wide for member photos, at most 1600px for banners.
+   Uploading originals of several MB slows the site down.
+2. Upload it to `public/images/members/` or `public/images/research/`.
+3. In the JSON, set `photo` or `image` to a path like `/images/members/filename.jpg`.
+   Do not include `public` in the path.
 
-브라우저에서 올리려면 해당 폴더에서 **Add file → Upload files**.
+To upload in the browser, open the folder on GitHub and choose **Add file → Upload files**.
 
 ---
 
-## 앨범 사진 올리기
+## Adding album photos
 
-학회 참석·연구실 행사 사진은 Album 페이지에 행사 단위로 모입니다.
+The Album page groups photos of conferences and lab events by event.
 
-1. 사진을 **가로 1600px 이하**로 줄입니다. 휴대폰 원본(수 MB)을 그대로 올리지 않습니다.
-2. `public/images/album/행사이름/` 폴더를 만들어 올립니다. (예: `public/images/album/2025-apmc/`)
-3. `content/album.json` 에 행사를 하나 추가합니다.
+1. Resize the photos to **at most 1600px wide**. Do not upload phone originals of several MB.
+2. Upload them to a new folder, `public/images/album/event-name/` (for example, `public/images/album/2025-apmc/`).
+3. Add an event to `content/album.json`.
 
 ```json
 {
@@ -219,49 +245,50 @@ git을 설치하지 않아도 됩니다.
 }
 ```
 
-| 항목 | 설명 |
+| Field | Description |
 |---|---|
-| `date` | `"2025.11"` 또는 `"2025.11.20"`. 월을 모르면 `"2025"` 처럼 연도만 적습니다. 최근 행사가 위로 정렬됩니다 |
-| `photos` | **첫 번째 사진이 앨범 목록의 표지**가 됩니다. 단체 사진처럼 행사를 대표하는 사진을 맨 앞에 둡니다 |
-| `alt` | 사진에 무엇이 보이는지 **영어로** 한 문장 (화면낭독기용) |
-| `caption` | 크게 볼 때 아래에 나오는 설명. 없으면 빼도 됩니다 |
+| `date` | `"2025.11"` or `"2025.11.20"`. If the month is unknown, give only the year, as in `"2025"`. The newest events come first |
+| `photos` | **The first photo is the album cover.** Put a representative one first, such as a group photo |
+| `alt` | One sentence **in English** describing what the photo shows (for screen readers) |
+| `caption` | Text shown below the enlarged photo. Optional |
 
-사진 순서는 `photos` 에 적은 순서 그대로입니다.
+Photos appear in the order listed in `photos`.
 
 ---
 
-## 영어 / 한국어
+## English and Korean
 
-사이트 상단의 **EN / KO** 버튼으로 언어를 바꿀 수 있습니다. 그래서 화면에 나오는 글은 대부분 두 언어를 함께 적습니다.
+Visitors can switch languages with the **EN / KO** button at the top of the site, so most text is written in both.
 
 ```json
 "title": { "en": "Research", "ko": "연구" }
 ```
 
-- 한쪽만 고치면 다른 언어 화면에는 예전 내용이 그대로 남습니다. **두 언어를 같이 고쳐 주세요.**
-- 연구실 이름과 논문(`publications.json`)의 제목·저자·게재지는 번역하지 않습니다.
-- 구성원 이름은 `name`(영문)과 `nameKo`(한글)에 따로 적습니다.
+- If you change only one language, the other keeps showing the old text. **Please update both.**
+- The titles, authors and venues of publications are not translated. The lab name also stays in English,
+  except in the footer of the Korean version.
+- Member names go in `name` (English) and `nameKo` (Korean).
 
 ---
 
-## 아직 안 정해진 값 — `TODO:`
+## Values not decided yet: `TODO:`
 
-값을 모를 때는 지어내지 말고 이렇게 남깁니다.
+If you do not know a value, do not make one up. Leave a marker instead.
 
 ```json
-"title": { "en": "TODO: 영문 제목", "ko": "TODO: 한글 제목" }
+"title": { "en": "TODO: English title", "ko": "TODO: 한글 제목" }
 ```
 
-`TODO:` 로 시작하는 값은 **사이트 화면에 점선 테두리로 눈에 띄게 표시됩니다.** 일부러 그렇게 만들었습니다.
-비어 보이는 사이트가 완성된 척하는 사이트보다 낫고, 무엇을 채워야 하는지 화면만 봐도 보여야 하기 때문입니다.
-
-지금 사이트 곳곳에 노란 표시가 보이는 건 정상입니다. 내용이 들어오면 사라집니다.
+Values starting with `TODO:` are **deliberately highlighted on the site with a dashed border**.
+A site with visible gaps is better than one that pretends to be complete, and the highlight shows what still
+needs to be filled in. It disappears once the real value is entered.
 
 ---
 
-## 형식이 틀렸을 때
+## When the format is wrong
 
-커밋하면 자동 검사가 이런 메시지를 보여줍니다.
+The automatic check shows a message like this. The first line is in Korean and means
+"the format of content/publications.json does not match the schema".
 
 ```
 content/publications.json 형식이 스키마와 맞지 않습니다:
@@ -270,57 +297,58 @@ content/publications.json 형식이 스키마와 맞지 않습니다:
   - 1.authors: Invalid input: expected array, received undefined
 ```
 
-`0.` 은 **첫 번째 항목**, `1.` 은 두 번째 항목이라는 뜻입니다 (0부터 셉니다).
+`0.` means the **first entry** and `1.` the second (counting starts at 0).
 
-가장 흔한 실수:
+Common mistakes:
 
-- 항목 사이 **쉼표** 를 빠뜨리거나, 마지막 항목 뒤에 쉼표를 남김
-- 숫자를 따옴표로 감쌈 (`"2026"` → `2026`)
-- 큰따옴표 대신 작은따옴표나 한글 따옴표 사용
+- A missing **comma** between entries, or an extra comma after the last one
+- A number in quotes (`"2026"` instead of `2026`)
+- Single quotes or curly quotes instead of straight double quotes
 
-고치고 다시 커밋하면 됩니다. 형식이 틀리면 **빌드 자체가 실패하므로 잘못된 내용이 사이트에 올라가지는 않습니다.**
-배포된 사이트는 마지막으로 성공한 상태를 그대로 유지합니다.
+Fix the problem and commit again. **The build fails when the format is wrong, so a badly formatted file never
+reaches the site.** The published site stays on its last successful version.
 
 ---
 
-# 개발
+# Development
 
-Node.js 22 이상이 필요합니다.
+Requires Node.js 22 or later.
 
 ```bash
 git clone https://github.com/MWUOS/mwuos.github.io.git
 cd mwuos.github.io
 npm install
-npm run build     # 최초 1회 필요 (아래 참고)
+npm run build     # required once after cloning (see below)
 npm run dev       # http://localhost:3000
 ```
 
-| 명령어 | 설명 |
+| Command | Description |
 |---|---|
-| `npm run dev` | 개발 서버 |
-| `npm run build` | 프로덕션 빌드 |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | 타입 검사 |
+| `npm run typecheck` | Type checking |
 
-> clone 직후에는 `npm run build` 를 한 번 돌려야 `typecheck` 가 통과합니다.
-> Next.js 16이 라우트 타입을 빌드할 때 생성하기 때문입니다.
+> Run `npm run build` once after cloning, or `typecheck` will fail.
+> Next.js 16 generates its route types during the build.
 
-## 구조
+## Structure
 
 ```
-app/           페이지 (라우트당 1폴더)
-components/    재사용 UI
-content/       ★ 모든 텍스트·데이터
-lib/content.ts 데이터 로더 + 스키마 — 콘텐츠를 읽는 단일 진입점
-public/        이미지·첨부파일
+app/            Pages (one folder per route)
+components/     Reusable UI
+content/        All text and data
+lib/content.ts  Data loader and schema: the single entry point for reading content
+public/         Images and attachments
+.pages.yml      Form definition for the admin page (keep in sync with lib/content.ts)
 ```
 
-기술 스택은 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · zod 입니다.
-정적 사이트로 빌드되므로 서버가 필요 없습니다.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and zod.
+The site is exported as static files, so it needs no server.
 
-## 기여
+## Contributing
 
-코드를 고치기 전에 [CLAUDE.md](CLAUDE.md) 를 읽어 주세요. 스택 결정, 콘텐츠 스키마,
-커밋 메시지 규칙, 정적 export 제약이 모두 거기 있습니다.
+Please read [CLAUDE.md](CLAUDE.md) (in Korean) before changing the code. It covers the stack decisions, content
+rules, commit message conventions and the limits of static export.
 
-할 일과 결정 사항은 [Issues](https://github.com/MWUOS/mwuos.github.io/issues) 에서 관리합니다.
+Tasks and decisions are tracked in [Issues](https://github.com/MWUOS/mwuos.github.io/issues).
