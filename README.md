@@ -105,7 +105,6 @@ git을 설치하지 않아도 됩니다.
   "id": "gildong-hong",
   "name": "Gildong Hong",
   "role": "phd",
-  "title": "Ph.D. Student",
   "photo": "/images/members/gildong-hong.jpg",
   "email": "hong@uos.ac.kr",
   "interests": ["Wireless Power Transfer", "Metasurfaces"],
@@ -124,15 +123,19 @@ git을 설치하지 않아도 됩니다.
 
 ### 졸업 처리
 
-**항목을 지우지 마세요.** 두 곳만 고칩니다.
+**항목을 지우지 마세요.** 아래 항목만 고칩니다.
 
 ```json
 "role": "alumni",
+"degree": "ms",
 "left": "2026-02",
-"title": "M.S. 2026 — Samsung Electronics"
+"title": { "en": "Engineer, OO Electronics", "ko": "OO전자 연구원" }
 ```
 
-진로 정보는 `title` 에 적습니다. 상단 메뉴의 Alumni(졸업생) 페이지에 따로 모입니다.
+- `degree` 는 `phd`(박사 졸업) `phd-coursework`(박사 수료) `ms`(석사 졸업) 중 하나입니다.
+- 진로 정보는 `title` 에 **영어와 한국어를 모두** 적습니다. 본인이 공개해도 된다고 한 것만 적고, 모르면 `title` 을 뺍니다.
+
+상단 메뉴의 Alumni(졸업생) 페이지에 따로 모입니다.
 
 ---
 
@@ -218,7 +221,7 @@ git을 설치하지 않아도 됩니다.
 
 | 항목 | 설명 |
 |---|---|
-| `date` | `"2025.11"` 또는 `"2025.11.20"`. 최근 행사가 위로 정렬됩니다 |
+| `date` | `"2025.11"` 또는 `"2025.11.20"`. 월을 모르면 `"2025"` 처럼 연도만 적습니다. 최근 행사가 위로 정렬됩니다 |
 | `photos` | **첫 번째 사진이 앨범 목록의 표지**가 됩니다. 단체 사진처럼 행사를 대표하는 사진을 맨 앞에 둡니다 |
 | `alt` | 사진에 무엇이 보이는지 **영어로** 한 문장 (화면낭독기용) |
 | `caption` | 크게 볼 때 아래에 나오는 설명. 없으면 빼도 됩니다 |

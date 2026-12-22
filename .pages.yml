@@ -60,7 +60,7 @@ content:
         label: 구분
         type: select
         required: true
-        description: 졸업하면 삭제하지 말고 '졸업생'으로 바꾸고 졸업 시기를 채웁니다
+        description: 졸업하면 삭제하지 말고 '졸업생'으로 바꾸고 최종 과정과 졸업 시기를 채웁니다
         options:
           values:
             - { name: phd, label: 박사과정 }
@@ -70,10 +70,22 @@ content:
             - { name: staff, label: 연구원 }
             - { name: alumni, label: 졸업생 }
             - { name: pi, label: 책임교수 }
+      - name: degree
+        label: 졸업생 최종 과정
+        type: select
+        description: 졸업생만 고릅니다. 재학생은 비워 둡니다
+        options:
+          values:
+            - { name: phd, label: 박사 졸업 }
+            - { name: phd-coursework, label: 박사 수료 }
+            - { name: ms, label: 석사 졸업 }
       - name: title
-        label: 직함·진로
-        type: string
-        description: 졸업생은 진로를 적습니다 (예 OO전자 연구원)
+        label: 졸업생 진로
+        type: object
+        description: 본인이 공개해도 된다고 한 것만, 영어와 한국어를 모두 적습니다. 모르면 둘 다 비워 둡니다
+        fields:
+          - { name: en, label: English, type: string, description: '예 Professor, Chungwoon University' }
+          - { name: ko, label: 한국어, type: string, description: 예 청운대학교 교수 }
       - name: photo
         label: 사진
         type: image
@@ -434,12 +446,12 @@ content:
           - { name: en, label: English, type: string, required: true }
           - { name: ko, label: 한국어, type: string, required: true }
       - name: date
-        label: 날짜 (YYYY.MM 또는 YYYY.MM.DD)
+        label: 날짜 (YYYY, YYYY.MM 또는 YYYY.MM.DD)
         type: string
         required: true
         pattern:
-          regex: '^\d{4}\.\d{2}(\.\d{2})?$'
-          message: YYYY.MM 또는 YYYY.MM.DD 형식입니다
+          regex: '^\d{4}(\.\d{2}(\.\d{2})?)?$'
+          message: YYYY, YYYY.MM 또는 YYYY.MM.DD 형식입니다. 모르는 월·일은 빼고 적습니다
       - name: photos
         label: 사진
         type: object
